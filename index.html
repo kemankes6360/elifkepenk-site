@@ -482,8 +482,8 @@
       z-index: 80;
       filter: drop-shadow(0 8px 20px rgba(0,0,0,0.45));
     }
-    footer {
-      padding: 30px 0 110px; /* Alt sabit barın footer'ı kapatmasını tamamen önler */
+    footer.container {
+      padding: 32px 18px 115px; /* .container sinifini ezer; alt sabit barin footer'i kapatmasini tamamen onler */
       color: var(--muted);
       font-size: 13.5px;
     }
@@ -510,8 +510,15 @@
       .search-box { width: 100%; }
     }
     @media (max-width: 600px) {
+      .container { padding: 0 12px; }
+      .nav { gap: 8px; }
+      .logo { font-size: 15.5px; gap: 6px; }
+      .logo span { padding: 3px 7px; }
       .logo-sub { display: none; }
       .nav-call-btn { display: none; }
+      .nav-actions { gap: 6px; }
+      .nav-actions .btn { padding: 7px 10px; font-size: 12.5px; }
+      .menu-toggle { padding: 6px 10px; font-size: 15px; }
       .sticky-bar {
         left: 0;
         right: 0;
@@ -522,7 +529,7 @@
         backdrop-filter: blur(8px);
       }
       .sticky-bar .btn { flex: 1; padding: 11px 10px; font-size: 14px; }
-      footer { padding-bottom: 86px; }
+      footer.container { padding: 28px 12px 105px; }
     }
   </style>
 </head>
