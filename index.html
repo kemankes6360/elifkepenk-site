@@ -186,6 +186,8 @@
       white-space: nowrap;
     }
     .btn:active { transform: scale(0.98); }
+    .ic-calc { width: 1.15em; height: 1.15em; vertical-align: -0.18em; flex-shrink: 0; }
+    .sec-head h2 { display: flex; align-items: center; gap: 10px; }
     .btn-primary { background: var(--accent); color: #ffffff; box-shadow: 0 2px 8px rgba(234, 88, 12, 0.22); }
     .btn-primary:hover { background: var(--accent-dark); }
     .btn-wa { background: var(--green); color: #ffffff; box-shadow: 0 2px 8px rgba(22, 163, 74, 0.22); }
@@ -780,7 +782,7 @@
       </div>
     </div>
     <div class="mobile-menu" id="mobile-menu">
-      <a href="#hesapla" onclick="mobilMenuToggle(false)">🧮 Kepenk Fiyat Hesapla &amp; Fotoğrafta Dene</a>
+      <a href="#hesapla" onclick="mobilMenuToggle(false)" style="display:flex; align-items:center; gap:8px;"><svg class="ic-calc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="16" y1="14" x2="16" y2="18"/><path d="M16 10h.01"/><path d="M12 10h.01"/><path d="M8 10h.01"/><path d="M12 14h.01"/><path d="M8 14h.01"/><path d="M12 18h.01"/><path d="M8 18h.01"/></svg> Kepenk Fiyat Hesapla &amp; Fotoğrafta Dene</a>
       <a href="#magaza" onclick="mobilMenuToggle(false)">📦 Yedek Parça Kataloğu (81 İle Kargo)</a>
       <a href="#hizmetler" onclick="mobilMenuToggle(false)">🔧 Montaj &amp; Servis Hizmetleri</a>
       <a href="#bolgeler" onclick="mobilMenuToggle(false)">📍 Hizmet Bölgeleri &amp; İletişim</a>
@@ -796,7 +798,7 @@
         Genişlik ve yükseklik ölçülerinizi girerek anında net fiyatınızı öğrenin; dükkân veya garaj fotoğrafınızı yükleyip kepenk rengini ve görünümünü canlı önizleyin.
       </p>
       <div class="hero-actions">
-        <a class="btn btn-primary" href="#hesapla">🧮 Anında Fiyat Hesapla</a>
+        <a class="btn btn-primary" href="#hesapla"><svg class="ic-calc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="16" y1="14" x2="16" y2="18"/><path d="M16 10h.01"/><path d="M12 10h.01"/><path d="M8 10h.01"/><path d="M12 14h.01"/><path d="M8 14h.01"/><path d="M12 18h.01"/><path d="M8 18h.01"/></svg> Anında Fiyat Hesapla</a>
         <a class="btn btn-dark" href="#onizleme-alani">📸 Fotoğrafımda Kepenk Dene</a>
         <a class="btn btn-wa" href="https://wa.me/905421134132" target="_blank" rel="noopener" onclick="donusumKaydet('whatsapp_tiklama')">💬 WhatsApp: 0542 113 41 32</a>
       </div>
@@ -813,7 +815,7 @@
     <div class="container">
       <div class="sec-head">
         <div>
-          <h2>🧮 Kepenk Fiyat Hesaplama &amp; Canlı Önizleme</h2>
+          <h2><svg class="ic-calc" style="color:var(--accent);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="16" y1="14" x2="16" y2="18"/><path d="M16 10h.01"/><path d="M12 10h.01"/><path d="M8 10h.01"/><path d="M12 14h.01"/><path d="M8 14h.01"/><path d="M12 18h.01"/><path d="M8 18h.01"/></svg> Kepenk Fiyat Hesaplama &amp; Canlı Önizleme</h2>
           <p>Ölçülerinizi girin anında fiyat görün, fotoğrafınızda kepenk rengini deneyip konum ve numaranızla WhatsApp'tan bize gönderin.</p>
         </div>
       </div>
