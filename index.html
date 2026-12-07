@@ -261,8 +261,25 @@
     }
     .sec-head p { margin: 5px 0 0; color: var(--muted); font-size: 15px; }
 
-    /* Fiyat Hesaplayıcı & Canlı Önizleme */
-    .studio-grid { display: grid; grid-template-columns: 1fr 1.15fr; gap: 24px; align-items: start; }
+    /* Fiyat Hesaplayıcı & Canlı Önizleme (1 -> 2 -> 3 Sıralı Akış) */
+    .studio-grid { display: grid; grid-template-columns: 0.95fr 1.15fr; gap: 22px; align-items: start; }
+    .step-3-card { margin-top: 22px; }
+    .step-3-grid { display: grid; grid-template-columns: 1fr 1fr 1.35fr; gap: 14px; align-items: end; }
+    .summary-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 13px;
+      color: var(--ink-2);
+      margin-bottom: 16px;
+    }
+    .summary-strip b { color: var(--ink); }
+    .submit-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 6px; }
+    @media (max-width: 980px) { .step-3-grid { grid-template-columns: 1fr; } }
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -636,7 +653,7 @@
       </div>
 
       <div class="studio-grid">
-        <!-- SOL KART: FİYAT HESAPLAYICI & WHATSAPP FORMU -->
+        <!-- 1. ADIM: ÖLÇÜ VE FİYAT HESAPLAYICI -->
         <div class="card">
           <span class="step-badge">1. Adım · Ölçü ve Fiyat</span>
           <h3>Otomatik Kepenk Fiyat Hesapla</h3>
@@ -658,51 +675,20 @@
           <div class="price-result">
             <div class="price-meta">
               <span>Alan: <b id="sonuc-m2" style="color:#fff;">7,50 m²</b></span>
-              <span>Motor: <b id="sonuc-motor" style="color:#7dd3fc;">100 Nm Tüp Motor</b></span>
+              <span>Motor: <b id="sonuc-motor" style="color:#7dd3fc;">Powerate 100 Nm Tüp Motor</b></span>
             </div>
             <div class="price-amount" id="sonuc-fiyat">17.550 TL + KDV</div>
             <div class="price-sub" id="sonuc-not">1 adet alıcı kart + 2 adet kumanda ve 102'lik boru sistemi dahildir.</div>
           </div>
 
-          <hr style="border:none; border-top:1px solid var(--border); margin:20px 0;">
-
-          <span class="step-badge">2. Adım · İletişim &amp; Konum</span>
-          <div class="form-row-2">
-            <div class="field">
-              <label for="teklif-ad">Adınız Soyadınız</label>
-              <input id="teklif-ad" type="text" placeholder="Örn: Ahmet Yılmaz">
-            </div>
-            <div class="field">
-              <label for="teklif-tel">Telefon Numaranız *</label>
-              <input id="teklif-tel" type="tel" placeholder="05XX XXX XX XX">
-            </div>
-          </div>
-
-          <div class="field">
-            <label for="teklif-konum">Montaj Yeri Konumu (İlçe / Mahalle / Adres)</label>
-            <div class="loc-row">
-              <input id="teklif-konum" type="text" placeholder="Örn: Darıca / Kazım Karabekir Mah.">
-              <button type="button" class="btn btn-soft" onclick="konumumuBul()">Konum Bul</button>
-            </div>
-            <div class="gps-status" id="gps-durum"></div>
-          </div>
-
-          <div style="display:flex; flex-direction:column; gap:9px; margin-top:14px;">
-            <button type="button" class="btn btn-wa" style="padding:13px 16px; font-size:15px;" onclick="teklifiWhatsappGonder()">
-              Ölçü, Konum ve Fiyatı WhatsApp'tan Gönder
-            </button>
-            <button type="button" id="paylas-btn" class="btn btn-dark" style="display:none; padding:11px 16px;" onclick="fotografliPaylas()">
-              Önizleme Fotoğrafıyla Birlikte Paylaş
-            </button>
-          </div>
-          <p class="field-hint" style="margin-top:8px;">
-            Fotoğraf yüklediyseniz WhatsApp butonuna bastığınızda kepenkli önizleme görseliniz de cihazınıza kaydedilir; açılan sohbete ekleyebilirsiniz.
+          <p class="field-hint" style="margin:0;">
+            Fiyatınızı gördükten sonra <b>2. Adım</b>'dan montaj yeri fotoğrafınızı yükleyip kepenk renginizi seçin, ardından <b>3. Adım</b>'dan tek tuşla WhatsApp'tan gönderin.
           </p>
         </div>
 
-        <!-- SAĞ KART: CANLI KEPENK ÖNİZLEME STÜDYOSU -->
+        <!-- 2. ADIM: CANLI KEPENK ÖNİZLEME STÜDYOSU -->
         <div class="card" id="onizleme-alani">
-          <span class="step-badge">3. Adım · Canlı Kepenk Önizleme</span>
+          <span class="step-badge">2. Adım · Fotoğraf &amp; Renk Önizleme</span>
           <h3>Montaj Yerinizin Fotoğrafında Kepengi Deneyin</h3>
           <p class="card-sub">Fotoğraf çekin veya yükleyin, turuncu köşeleri sürükleyip kepenk takılacak yere oturtun ve renginizi seçin.</p>
 
@@ -752,6 +738,50 @@
             </div>
           </div>
         </div>
+      </div>
+
+      <!-- 3. ADIM: İLETİŞİM, KONUM VE WHATSAPP'TAN GÖNDER (EN SONDA) -->
+      <div class="card step-3-card" id="teklif-gonder">
+        <span class="step-badge">3. Adım · Konum, Numara ve WhatsApp'tan Gönder</span>
+        <h3>Bilgilerinizi Yazıp Teklifinizi WhatsApp'tan Gönderin</h3>
+        <p class="card-sub">Yukarıda girdiğiniz ölçüler, seçtiğiniz kepenk rengi, konumunuz ve numaranız tek mesajda doğrudan bize ulaşır.</p>
+
+        <div class="summary-strip" id="teklif-ozet">
+          <span>Ölçü: <b id="ozet-olcu">300 × 250 cm (7,50 m²)</b></span>
+          <span>Renk / Tip: <b id="ozet-renk">Antrasit Gri (RAL 7016) · Kapalı Dolu Lamel</b></span>
+          <span>Tutar: <b id="ozet-tutar" style="color:var(--accent-dark);">17.550 TL + KDV</b></span>
+        </div>
+
+        <div class="step-3-grid">
+          <div class="field">
+            <label for="teklif-ad">Adınız Soyadınız</label>
+            <input id="teklif-ad" type="text" placeholder="Örn: Ahmet Yılmaz">
+          </div>
+          <div class="field">
+            <label for="teklif-tel">Telefon Numaranız *</label>
+            <input id="teklif-tel" type="tel" placeholder="05XX XXX XX XX">
+          </div>
+          <div class="field">
+            <label for="teklif-konum">Montaj Yeri Konumu (İlçe / Mahalle / Adres)</label>
+            <div class="loc-row">
+              <input id="teklif-konum" type="text" placeholder="Örn: Darıca / Kazım Karabekir Mah.">
+              <button type="button" class="btn btn-soft" onclick="konumumuBul()">Konum Bul</button>
+            </div>
+          </div>
+        </div>
+        <div class="gps-status" id="gps-durum"></div>
+
+        <div class="submit-row">
+          <button type="button" class="btn btn-wa" style="padding:14px 24px; font-size:15.5px; flex:1; min-width:260px;" onclick="teklifiWhatsappGonder()">
+            Ölçü, Konum ve Fiyatı WhatsApp'tan Gönder
+          </button>
+          <button type="button" id="paylas-btn" class="btn btn-dark" style="display:none; padding:14px 20px; font-size:14.5px;" onclick="fotografliPaylas()">
+            Önizleme Fotoğrafıyla Birlikte Paylaş
+          </button>
+        </div>
+        <p class="field-hint" style="margin-top:8px;">
+          2. Adımda fotoğraf yüklediyseniz WhatsApp butonuna bastığınızda kepenkli önizleme görseliniz de cihazınıza kaydedilir; açılan sohbete ekleyebilirsiniz.
+        </p>
       </div>
     </div>
   </section>
@@ -1017,6 +1047,18 @@
       document.getElementById("sonuc-motor").textContent = motor;
       document.getElementById("sonuc-fiyat").textContent = tlFormat(fiyat);
       document.getElementById("sonuc-not").textContent = not;
+      ozetGuncelle();
+    }
+
+    function ozetGuncelle() {
+      const o1 = document.getElementById("ozet-olcu");
+      const o2 = document.getElementById("ozet-renk");
+      const o3 = document.getElementById("ozet-tutar");
+      if (!o1) return;
+      const tipAdi = kepenkTipi === "dolu" ? "Kapalı Dolu Lamel" : "Mikro Delikli (Vitrin)";
+      o1.textContent = `${sonHesap.en} × ${sonHesap.boy} cm (${sonHesap.alan.toFixed(2).replace(".", ",")} m²)`;
+      o2.textContent = `${seciliRenk.ad} · ${tipAdi}`;
+      o3.textContent = tlFormat(sonHesap.fiyat);
     }
 
     function konumumuBul() {
@@ -1075,6 +1117,7 @@
       document.getElementById("secili-renk-adi").textContent = seciliRenk.ad;
       document.querySelectorAll(".swatch").forEach(b => b.classList.remove("active"));
       btn.classList.add("active");
+      ozetGuncelle();
       tuvaliCiz(true);
     }
 
@@ -1082,6 +1125,7 @@
       kepenkTipi = tip;
       document.querySelectorAll(".type-pill").forEach(b => b.classList.remove("active"));
       btn.classList.add("active");
+      ozetGuncelle();
       tuvaliCiz(true);
     }
 
